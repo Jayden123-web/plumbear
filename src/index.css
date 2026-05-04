@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .radius-sys {
+    @apply rounded-[2rem] md:rounded-[3rem];
+  }
+  
+  .magnetic-btn {
+    @apply relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .interactive-lift {
+    @apply transition-transform duration-300 ease-out hover:-translate-y-px;
+  }
+}
+
+/* Custom easing for background sliding in buttons */
+.btn-bg-slide {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .btn-bg-slide {
+  transform: translateY(0);
+}
+
+/* Hide scrollbar for clean aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme('colors.ivory');
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.slate');
+  border-radius: 4px;
+}
+
+body.dark-mode-scroll ::-webkit-scrollbar-track {
+  background: theme('colors.obsidian');
+}
+body.dark-mode-scroll ::-webkit-scrollbar-thumb {
+  background: theme('colors.slate');
+}
+
+/* Typography refinements */
+h1, h2, h3, h4, h5, h6 {
+  @apply tracking-tight;
+}
